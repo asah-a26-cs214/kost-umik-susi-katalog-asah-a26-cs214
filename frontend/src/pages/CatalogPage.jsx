@@ -1,6 +1,8 @@
-import { MapPin, Building2 } from 'lucide-react';
+import { useState } from 'react';
+import { MapPin, Building2, QrCode } from 'lucide-react';
 import roomsDummy from '../data/rooms.dummy.json';
 import RoomCard from '../components/RoomCard';
+import ShareQRModal from '../components/ShareQRModal';
 
 export default function CatalogPage() {
   // FR-01: Hanya tampilkan kamar aktif yang sudah terverifikasi
@@ -9,6 +11,7 @@ export default function CatalogPage() {
   );
 
   const availableCount = verifiedRooms.filter((r) => r.status === 'available').length;
+  const [showShare, setShowShare] = useState(false);
 
   return (
     <div className="min-h-screen bg-slate-50 pb-12">
@@ -29,9 +32,17 @@ export default function CatalogPage() {
             </div>
           </div>
 
-          <span className="text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-full">
-            {availableCount} Kamar Tersedia
-          </span>
+          <div className="flex items-center gap-2">
+            <span className="hidden sm:inline-block text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-full">
+              {availableCount} Kamar Tersedia
+            </span>
+            <button
+              onClick={() => setShowShare(true)}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 px-3 py-1.5 rounded-xl transition-colors"
+            >
+              <QrCode className="w-4 h-4" /> Bagikan
+            </button>
+          </div>
         </div>
       </header>
 
@@ -57,6 +68,13 @@ export default function CatalogPage() {
           </div>
         )}
       </main>
+
+      <ShareQRModal
+        isOpen={showShare}
+        onClose={() => setShowShare(false)}
+        title="Katalog Kost Umik Susi"
+        path="/"
+      />
     </div>
   );
 }
