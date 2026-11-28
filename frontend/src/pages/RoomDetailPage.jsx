@@ -11,6 +11,7 @@ import {
   AlertCircle,
 } from 'lucide-react';
 import roomsDummy from '../data/rooms.dummy.json';
+import WhatsAppButton from '../components/WhatsAppButton';
 
 const STATUS_CONFIG = {
   available: {
@@ -170,6 +171,16 @@ export default function RoomDetailPage() {
           </div>
         </section>
       </main>
+      {/* Sticky Bottom Bar CTA WhatsApp */}
+        <div className="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-xs border-t border-slate-200 p-3 z-20">
+            <div className="max-w-3xl mx-auto flex items-center justify-between gap-3">
+            <div className="hidden sm:block">
+                <p className="text-xs text-slate-500">Tertarik dengan kamar {room.code}?</p>
+                <p className="text-sm font-bold text-slate-900">{formattedPrice} / bulan</p>
+            </div>
+            <WhatsAppButton room={room} className="w-full sm:w-auto" />
+            </div>
+        </div>
     </div>
   );
 }
