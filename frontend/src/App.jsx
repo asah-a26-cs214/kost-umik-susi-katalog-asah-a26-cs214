@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import CatalogPage from './pages/CatalogPage';
+import RoomDetailPage from './pages/RoomDetailPage';
 
 function Placeholder({ title }) {
   return (
@@ -18,7 +19,7 @@ export default function App() {
       <Routes>
         {/* Rute Publik */}
         <Route path="/" element={<CatalogPage />} />
-        <Route path="/kamar/:code" element={<Placeholder title="Detail Kamar" />} />
+        <Route path="/kamar/:code" element={<RoomDetailPage />} />
 
         {/* Rute Admin */}
         <Route path="/admin/login" element={<Placeholder title="Login Pengelola" />} />
