@@ -1,7 +1,8 @@
 {
   "name": "Kost Umik Susi",
   "address": "Area Kampus UPN Veteran Jawa Timur, Surabaya (Alamat lengkap menunggu konfirmasi PIC)",
-  "maps_url": "https://maps.google.com",
+  "latitude": null,
+  "longitude": null,
   "whatsapp_number": "6281234567890",
   "wa_message_template": "Halo pengelola Kost Umik Susi, saya tertarik dengan kamar kode {code} ({room_type}). Apakah kamar ini masih tersedia?"
 }

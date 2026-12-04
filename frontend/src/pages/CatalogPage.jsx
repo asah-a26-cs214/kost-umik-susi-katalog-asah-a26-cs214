@@ -3,6 +3,7 @@ import { MapPin, Building2, QrCode } from 'lucide-react';
 import roomsDummy from '../data/rooms.dummy.json';
 import RoomCard from '../components/RoomCard';
 import ShareQRModal from '../components/ShareQRModal';
+import LocationSection from '../components/LocationSection';
 
 export default function CatalogPage() {
   // FR-01: Hanya tampilkan kamar aktif yang sudah terverifikasi
@@ -67,6 +68,10 @@ export default function CatalogPage() {
             ))}
           </div>
         )}
+
+        <div className="mt-6">
+          <LocationSection />
+        </div>
       </main>
 
       <ShareQRModal
