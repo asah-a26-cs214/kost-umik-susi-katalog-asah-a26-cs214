@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import CatalogPage from './pages/CatalogPage';
 import RoomDetailPage from './pages/RoomDetailPage';
+import DashboardPage from './pages/DashboardPage';
 
 function Placeholder({ title }) {
   return (
@@ -23,7 +24,7 @@ export default function App() {
 
         {/* Rute Admin */}
         <Route path="/admin/login" element={<Placeholder title="Login Pengelola" />} />
-        <Route path="/admin" element={<Placeholder title="Dashboard Ringkasan" />} />
+        <Route path="/admin" element={<DashboardPage />} />
         <Route path="/admin/kamar" element={<Placeholder title="Kelola Data Kamar" />} />
       </Routes>
     </BrowserRouter>
