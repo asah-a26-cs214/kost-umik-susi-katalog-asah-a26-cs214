@@ -1,3 +1,4 @@
+import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -7,8 +8,9 @@ import {
   Clock,
   CheckCircle2,
   AlertCircle,
+  Loader2,
 } from 'lucide-react';
-import roomsDummy from '../data/rooms.dummy.json';
+import { getRoomByCode } from '../services/api';
 import WhatsAppButton from '../components/WhatsAppButton';
 import RoomGallery from '../components/RoomGallery';
 
@@ -29,13 +31,35 @@ const STATUS_CONFIG = {
 
 export default function RoomDetailPage() {
   const { code } = useParams();
+  const [room, setRoom] = useState(null);
+  const [loading, setLoading] = useState(true);
 
-  const room = roomsDummy.find(
-    (r) =>
-      r.code.toLowerCase() === code?.toLowerCase() &&
-      r.is_active &&
-      r.verification_status === 'verified'
-  );
+  useEffect(() => {
+    let active = true;
+
+    async function loadRoom() {
+      setLoading(true);
+      const data = await getRoomByCode(code);
+      if (active) {
+        setRoom(data);
+        setLoading(false);
+      }
+    }
+
+    loadRoom();
+    return () => {
+      active = false;
+    };
+  }, [code]);
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center p-4 text-slate-500">
+        <Loader2 className="w-8 h-8 animate-spin text-sky-600 mb-2" />
+        <p className="text-sm font-medium">Memuat detail kamar...</p>
+      </div>
+    );
+  }
 
   // FR-02: Kode kamar tidak valid menampilkan pesan error yang jelas
   if (!room) {

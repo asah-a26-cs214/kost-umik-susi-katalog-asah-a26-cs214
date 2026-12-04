@@ -1,17 +1,55 @@
-import { useState } from 'react';
-import { MapPin, Building2, QrCode } from 'lucide-react';
-import roomsDummy from '../data/rooms.dummy.json';
+import { useState, useEffect } from 'react';
+import { MapPin, Building2, QrCode, Loader2, AlertCircle } from 'lucide-react';
+import { getRooms } from '../services/api';
 import RoomCard from '../components/RoomCard';
 import ShareQRModal from '../components/ShareQRModal';
 
 export default function CatalogPage() {
-  // FR-01: Hanya tampilkan kamar aktif yang sudah terverifikasi
-  const verifiedRooms = roomsDummy.filter(
-    (room) => room.is_active && room.verification_status === 'verified'
-  );
-
-  const availableCount = verifiedRooms.filter((r) => r.status === 'available').length;
+  const [rooms, setRooms] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
   const [showShare, setShowShare] = useState(false);
+
+const handleRetry = async () => {
+    setLoading(true);
+    setError('');
+    try {
+      const data = await getRooms();
+      setRooms(Array.isArray(data) ? data : []);
+    } catch {
+      setError('Gagal memuat data kamar. Pastikan koneksi internet stabil lalu coba lagi.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+useEffect(() => {
+    let active = true;
+
+    async function fetchInitialRooms() {
+      try {
+        const data = await getRooms();
+        if (active) {
+          setRooms(Array.isArray(data) ? data : []);
+        }
+      } catch {
+        if (active) {
+          setError('Gagal memuat data kamar. Pastikan koneksi internet stabil lalu coba lagi.');
+        }
+      } finally {
+        if (active) {
+          setLoading(false);
+        }
+      }
+    }
+
+    fetchInitialRooms();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const availableCount = rooms.filter((r) => r.status === 'available').length;
 
   return (
     <div className="min-h-screen bg-slate-50 pb-12">
@@ -33,9 +71,11 @@ export default function CatalogPage() {
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="hidden sm:inline-block text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-full">
-              {availableCount} Kamar Tersedia
-            </span>
+            {!loading && !error && (
+              <span className="hidden sm:inline-block text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-full">
+                {availableCount} Kamar Tersedia
+              </span>
+            )}
             <button
               onClick={() => setShowShare(true)}
               className="inline-flex items-center gap-1.5 text-xs font-semibold bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 px-3 py-1.5 rounded-xl transition-colors"
@@ -46,14 +86,30 @@ export default function CatalogPage() {
         </div>
       </header>
 
-      {/* Banner Info Simulasi */}
       <main className="max-w-5xl mx-auto px-4 pt-5">
-        <div className="mb-5 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-800">
-          <strong>Catatan Pengembangan:</strong> Data dan harga yang tampil saat ini adalah data simulasi sementara menunggu konfirmasi resmi pengelola.
-        </div>
+        {!import.meta.env.VITE_API_BASE_URL && (
+          <div className="mb-5 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-800">
+            <strong>Catatan Pengembangan:</strong> Data dan harga yang tampil saat ini adalah data simulasi sementara menunggu integrasi backend & konfirmasi pengelola.
+          </div>
+        )}
 
-        {/* Grid Daftar Kamar */}
-        {verifiedRooms.length === 0 ? (
+        {loading ? (
+          <div className="bg-white rounded-2xl border border-slate-200 p-10 flex flex-col items-center justify-center text-slate-500">
+            <Loader2 className="w-7 h-7 animate-spin text-sky-600 mb-2" />
+            <p className="text-sm font-medium">Memuat daftar kamar...</p>
+          </div>
+        ) : error ? (
+          <div className="bg-white rounded-2xl border border-rose-200 p-8 text-center">
+            <AlertCircle className="w-10 h-10 text-rose-500 mx-auto mb-2" />
+            <p className="font-semibold text-slate-800">{error}</p>
+            <button
+              onClick={handleRetry}
+              className="mt-4 inline-flex items-center justify-center bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold px-4 py-2 rounded-xl transition-colors"
+            >
+              Coba Lagi
+            </button>
+          </div>
+        ) : rooms.length === 0 ? (
           <div className="bg-white rounded-2xl border border-slate-200 p-8 text-center">
             <p className="font-semibold text-slate-700">Belum ada data kamar yang ditampilkan</p>
             <p className="text-xs text-slate-500 mt-1">
@@ -62,7 +118,7 @@ export default function CatalogPage() {
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {verifiedRooms.map((room) => (
+            {rooms.map((room) => (
               <RoomCard key={room.id} room={room} />
             ))}
           </div>
