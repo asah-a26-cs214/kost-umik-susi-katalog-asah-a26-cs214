@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -7,11 +6,11 @@ import {
   Maximize2,
   Clock,
   CheckCircle2,
-  ImageOff,
   AlertCircle,
 } from 'lucide-react';
 import roomsDummy from '../data/rooms.dummy.json';
 import WhatsAppButton from '../components/WhatsAppButton';
+import RoomGallery from '../components/RoomGallery';
 
 const STATUS_CONFIG = {
   available: {
@@ -30,7 +29,6 @@ const STATUS_CONFIG = {
 
 export default function RoomDetailPage() {
   const { code } = useParams();
-  const [imgError, setImgError] = useState(false);
 
   const room = roomsDummy.find(
     (r) =>
@@ -95,28 +93,13 @@ export default function RoomDetailPage() {
       </header>
 
       <main className="max-w-3xl mx-auto px-4 pt-4 space-y-4">
-        {/* Foto Utama */}
-        <div className="relative aspect-[16/10] bg-slate-200 rounded-2xl overflow-hidden border border-slate-200">
-          {room.cover_photo && !imgError ? (
-            <img
-              src={room.cover_photo}
-              alt={`Kamar ${room.code}`}
-              onError={() => setImgError(true)}
-              className="w-full h-full object-cover"
-            />
-          ) : (
-            <div className="w-full h-full flex flex-col items-center justify-center text-slate-400">
-              <ImageOff className="w-10 h-10 mb-2" />
-              <span className="text-sm">Foto kamar belum tersedia</span>
-            </div>
-          )}
-
-          <span
-            className={`absolute top-3 left-3 text-xs font-semibold px-3 py-1 rounded-full border ${statusInfo.badgeClass}`}
-          >
-            {statusInfo.label}
-          </span>
-        </div>
+        {/* Galeri Multi-Foto */}
+        <RoomGallery
+          photos={room.photos}
+          fallbackCover={room.cover_photo}
+          roomCode={room.code}
+          statusInfo={statusInfo}
+        />
 
         {/* Ringkasan Harga & Tipe */}
         <section className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5">
@@ -171,16 +154,17 @@ export default function RoomDetailPage() {
           </div>
         </section>
       </main>
+
       {/* Sticky Bottom Bar CTA WhatsApp */}
-        <div className="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-xs border-t border-slate-200 p-3 z-20">
-            <div className="max-w-3xl mx-auto flex items-center justify-between gap-3">
-            <div className="hidden sm:block">
-                <p className="text-xs text-slate-500">Tertarik dengan kamar {room.code}?</p>
-                <p className="text-sm font-bold text-slate-900">{formattedPrice} / bulan</p>
-            </div>
-            <WhatsAppButton room={room} className="w-full sm:w-auto" />
-            </div>
+      <div className="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-xs border-t border-slate-200 p-3 z-20">
+        <div className="max-w-3xl mx-auto flex items-center justify-between gap-3">
+          <div className="hidden sm:block">
+            <p className="text-xs text-slate-500">Tertarik dengan kamar {room.code}?</p>
+            <p className="text-sm font-bold text-slate-900">{formattedPrice} / bulan</p>
+          </div>
+          <WhatsAppButton room={room} className="w-full sm:w-auto" />
         </div>
+      </div>
     </div>
   );
 }
