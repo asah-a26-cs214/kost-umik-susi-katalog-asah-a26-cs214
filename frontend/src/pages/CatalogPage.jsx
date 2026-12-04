@@ -3,6 +3,7 @@ import { MapPin, Building2, QrCode, Loader2, AlertCircle } from 'lucide-react';
 import { getRooms } from '../services/api';
 import RoomCard from '../components/RoomCard';
 import ShareQRModal from '../components/ShareQRModal';
+import LocationSection from '../components/LocationSection';
 
 export default function CatalogPage() {
   const [rooms, setRooms] = useState([]);
@@ -123,6 +124,10 @@ useEffect(() => {
             ))}
           </div>
         )}
+
+        <div className="mt-6">
+          <LocationSection />
+        </div>
       </main>
 
       <ShareQRModal
