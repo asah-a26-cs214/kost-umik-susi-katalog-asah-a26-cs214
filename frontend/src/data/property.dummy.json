@@ -2,8 +2,8 @@
   "name": "Kost Umik Susi",
   "address": "Jl. Medokan Asri Timur IV No.28, Kali Rungkut, Kec. Rungkut, Surabaya, Jawa Timur 60293",
   "maps_url": "https://maps.app.goo.gl/L3GNmYxmi154CicE9",
-  "latitude": null,
-  "longitude": null,
+  "latitude": -7.328152,
+  "longitude": 112.787216,
   "whatsapp_number": "6281234567890",
   "wa_message_template": "Halo pengelola Kost Umik Susi, saya tertarik dengan kamar kode {code} ({room_type}). Apakah kamar ini masih tersedia?"
 }
