@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Snowflake, Home, ImageOff } from 'lucide-react';
+import { getFacilityName } from '../utils/normalizeRoom';
 
 const STATUS_CONFIG = {
   available: {
@@ -21,6 +22,12 @@ export default function RoomCard({ room }) {
   const [imgError, setImgError] = useState(false);
   const statusInfo = STATUS_CONFIG[room.status] || STATUS_CONFIG.unconfirmed;
 
+  const coverPhoto =
+    room.cover_photo ||
+    room.photos?.find((p) => p.is_cover)?.url ||
+    room.photos?.[0]?.url ||
+    '';
+
   const formattedPrice = new Intl.NumberFormat('id-ID', {
     style: 'currency',
     currency: 'IDR',
@@ -34,9 +41,9 @@ export default function RoomCard({ room }) {
     >
       {/* Foto Sampul + Fallback UI */}
       <div className="relative aspect-[16/10] bg-slate-100 overflow-hidden">
-        {room.cover_photo && !imgError ? (
+        {coverPhoto && !imgError ? (
           <img
-            src={room.cover_photo}
+            src={coverPhoto}
             alt={`Kamar ${room.code} - ${room.room_type}`}
             onError={() => setImgError(true)}
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
@@ -85,14 +92,18 @@ export default function RoomCard({ room }) {
 
         {/* Preview Fasilitas */}
         <div className="mt-3 flex flex-wrap gap-1.5">
-          {room.facilities?.slice(0, 3).map((item, idx) => (
-            <span
-              key={idx}
-              className="text-[11px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md"
-            >
-              {item}
-            </span>
-          ))}
+          {room.facilities?.slice(0, 3).map((item, idx) => {
+            const label = getFacilityName(item);
+            if (!label) return null;
+            return (
+              <span
+                key={item?.id ?? idx}
+                className="text-[11px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md"
+              >
+                {label}
+              </span>
+            );
+          })}
           {room.facilities?.length > 3 && (
             <span className="text-[11px] text-slate-400 px-1 py-0.5">
               +{room.facilities.length - 3} lainnya

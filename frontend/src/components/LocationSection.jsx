@@ -12,7 +12,7 @@ function hasValidCoords(lat, lng) {
 }
 
 export default function LocationSection({ property = propertyDummy }) {
-  const { address, latitude, longitude, maps_url: mapsUrl } = property;
+  const { address, latitude, longitude, maps_url: mapsUrl } = property || {};
   const hasCoords = hasValidCoords(latitude, longitude);
   const query = `${latitude},${longitude}`;
   // Utamakan tautan dari pengelola; jika kosong, buat dari koordinat
