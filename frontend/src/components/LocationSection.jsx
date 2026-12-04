@@ -12,9 +12,13 @@ function hasValidCoords(lat, lng) {
 }
 
 export default function LocationSection({ property = propertyDummy }) {
-  const { address, latitude, longitude } = property;
+  const { address, latitude, longitude, maps_url: mapsUrl } = property;
   const hasCoords = hasValidCoords(latitude, longitude);
   const query = `${latitude},${longitude}`;
+  // Utamakan tautan dari pengelola; jika kosong, buat dari koordinat
+  const linkUrl =
+    mapsUrl ||
+    (hasCoords ? `https://www.google.com/maps/search/?api=1&query=${query}` : null);
 
   return (
     <section
@@ -31,7 +35,7 @@ export default function LocationSection({ property = propertyDummy }) {
         <span>{address || 'Alamat belum tersedia'}</span>
       </p>
 
-      {hasCoords ? (
+      {hasCoords && (
         <>
           <iframe
             title="Peta lokasi Kost Umik Susi"
@@ -43,15 +47,18 @@ export default function LocationSection({ property = propertyDummy }) {
           <p className="mt-2 text-xs text-slate-500">
             Peta tidak muncul? Gunakan tombol di bawah atau alamat di atas.
           </p>
-          <a
-            href={`https://www.google.com/maps/search/?api=1&query=${query}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-3 inline-flex items-center justify-center gap-2 w-full sm:w-auto bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold py-2.5 px-4 rounded-xl transition-colors"
-          >
-            <ExternalLink className="w-4 h-4" /> Buka di Google Maps
-          </a>
         </>
+      )}
+
+      {linkUrl ? (
+        <a
+          href={linkUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-3 inline-flex items-center justify-center gap-2 w-full sm:w-auto bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold py-2.5 px-4 rounded-xl transition-colors"
+        >
+          <ExternalLink className="w-4 h-4" /> Buka di Google Maps
+        </a>
       ) : (
         <p className="mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-800">
           Titik peta belum dikonfirmasi pengelola.
