@@ -1,6 +1,7 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useNavigate } from 'react-router-dom';
 import CatalogPage from './pages/CatalogPage';
 import RoomDetailPage from './pages/RoomDetailPage';
+import LoginPage from './pages/LoginPage';
 
 function Placeholder({ title }) {
   return (
@@ -13,6 +14,12 @@ function Placeholder({ title }) {
   );
 }
 
+// Wrapper agar LoginPage bisa memakai navigate dari React Router
+function AdminLoginRoute() {
+  const navigate = useNavigate();
+  return <LoginPage onSuccess={() => navigate('/admin')} />;
+}
+
 export default function App() {
   return (
     <BrowserRouter>
@@ -22,7 +29,7 @@ export default function App() {
         <Route path="/kamar/:code" element={<RoomDetailPage />} />
 
         {/* Rute Admin */}
-        <Route path="/admin/login" element={<Placeholder title="Login Pengelola" />} />
+        <Route path="/admin/login" element={<AdminLoginRoute />} />
         <Route path="/admin" element={<Placeholder title="Dashboard Ringkasan" />} />
         <Route path="/admin/kamar" element={<Placeholder title="Kelola Data Kamar" />} />
       </Routes>
