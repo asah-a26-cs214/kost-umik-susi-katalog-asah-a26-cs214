@@ -3,11 +3,11 @@ import { useState } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
 import { login } from '../api/auth';
 
-export default function LoginPage({ onSuccess }) {
+export default function LoginPage({ onSuccess, initialMessage = '' }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [error, setError] = useState('');
+  const [error, setError] = useState(initialMessage);
   const [loading, setLoading] = useState(false);
 
   async function handleSubmit(e) {
